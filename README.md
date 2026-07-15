@@ -1,6 +1,10 @@
-# 🤖 ArchAI
+# 🤖 ArchWin
 
-ArchAI es un asistente de inteligencia artificial desarrollado en Python que utiliza Ollama para ejecutar modelos de lenguaje de forma local.
+> Aprender construyendo.
+
+ArchWin es un asistente personal de inteligencia artificial desarrollado completamente en Python y ejecutado localmente mediante Ollama.
+
+El objetivo del proyecto es aprender programación, inteligencia artificial y desarrollo profesional de software mientras se construye una IA propia desde cero.
 
 ## Objetivos
 
@@ -38,6 +42,15 @@ proyecto_ia/
 ├── README.md
 └── .gitignore
 ```
+## 🎯 Filosofía
+
+ArchWin no busca ser solamente otro chatbot.
+
+Su objetivo es convertirse en un asistente personal desarrollado completamente de forma local, capaz de aprender, recordar, organizar proyectos y ayudar en el desarrollo diario.
+
+Cada nueva versión representa un paso en el aprendizaje de Python, Linux, Git e Inteligencia Artificial.
+
+
 
 ## Próximas versiones
 

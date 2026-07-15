@@ -1,20 +1,31 @@
 from ollama import chat
 from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
+from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
+from usuario import obtener_dato
+from comandos import ejecutar_comando
 
 historial = cargar_memoria()
 
 print("==================================")
-print("         ArchAI v1.0")
+print(f"         {NOMBRE} V{VERSION}")
 print("==================================")
 print(f"Memoria cargada: {len(historial)} mensajes")
 
 historial.append({
     "role": "system",
     "content": """
-Eres ArchAI.
-Tu misión es ayudar a Felipe.
+Eres ArchWin.
+Eres un asistente personal desarrollado por ArchWin.
 Responde siempre en español.
-Eres experto en Linux Arch, programación Python e inteligencia artificial.
+Eres experto:
+
+- Arch Linux
+- Python
+- Inteligencia Artificial
+- Git
+- Desarrollo de software
+
+Tu objetivo es ayudar al usuario a aprender, programar y construir proyrctos.
 """
 })
 
@@ -38,10 +49,17 @@ while True:
         historial.append({
             "role": "system",
             "content": """
-Eres ArchAI.
-Tu misión es ayudar a Felipe.
+Eres ArchWin.
+Eres un asistente personal desarrollado por ArchWin.
 Responde siempre en español.
-Eres experto en Linux Arch, programación Python e inteligencia artificial.
+Eres experto en:
+
+- Arch Linux
+- Python
+- Inteligencia Artificial
+- Git
+- Desarrollo de software
+
 """
         })
 
@@ -58,11 +76,14 @@ Eres experto en Linux Arch, programación Python e inteligencia artificial.
         "content": pregunta
     })
 
+    if ejecutar_comando(pregunta.lower()):
+        continue
+
     print("Enviando a llama3...")
 
     respuesta = chat(
-        model="llama3",
-        messages=historial[-20:]
+        model=MODELO,
+        messages=historial[-MAX_HISTORIAL:]
     )
 
     texto = respuesta["message"]["content"]
