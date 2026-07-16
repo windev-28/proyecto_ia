@@ -1,4 +1,5 @@
 from usuario import obtener_dato
+from config import MODELO, NOMBRE, VERSION
 
 
 def ejecutar_comando(comando):
@@ -11,6 +12,14 @@ def ejecutar_comando(comando):
         else:
             print("\nIA:\nTodavía no conozco tu editor favorito.")
 
+        return True
+
+    if comando == "/modelo":
+        print(f"\nIA:\nModelo actual: {MODELO}")
+        return True
+
+    if comando == "/version":
+        print(f"\nIA:\n{NOMBRE} version {VERSION}")
         return True
 
     return False
