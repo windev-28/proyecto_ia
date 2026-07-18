@@ -1,6 +1,6 @@
 from usuario import obtener_dato
 from config import MODELO, NOMBRE, VERSION
-
+from proyectos import listar_proyectos, crear_proyectos
 
 def ejecutar_comando(comando):
 
@@ -22,4 +22,37 @@ def ejecutar_comando(comando):
         print(f"\nIA:\n{NOMBRE} version {VERSION}")
         return True
 
+
+    if comando == "/proyectos":
+
+        proyectos = listar_proyectos()
+
+        if not proyectos:
+            print("\nIA:\nNo hay proyectos registrados.")
+            return True
+
+        print("\n📂 Proyectos:")
+
+        for i, proyecto in enumerate(proyectos, start=1):
+            print(f"{i}. {proyecto}")
+
+        return True
+
+    if comando.startswith("/nuevo "):
+
+    nombre = comando[7:].strip()
+
+    if not nombre:
+        print("\nIA:\nDebes escribir un nombre para el proyecto.")
+        return True
+
+    if crear_proyecto(nombre):
+        print(f"\nIA:\nProyecto '{nombre}' creado correctamente.")
+    else:
+        print(f"\nIA:\nEl proyecto '{nombre}' ya existe.")
+
+    return True
+
     return False
+
+

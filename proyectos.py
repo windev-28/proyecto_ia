@@ -16,8 +16,12 @@ def guardar_proyectos(datos):
 
 
 def crear_proyecto(nombre):
-
     proyectos = cargar_proyectos()
+
+
+    if nombre in proyectos:
+        return False
+
 
     proyectos[nombre] = {
         "estado": "activo",
@@ -26,3 +30,8 @@ def crear_proyecto(nombre):
     }
 
     guardar_proyectos(proyectos)
+    return True
+    
+def listar_proyectos():
+    proyectos = cargar_proyectos()
+    return list(proyectos.keys())
