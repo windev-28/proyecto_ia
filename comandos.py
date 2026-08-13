@@ -40,19 +40,19 @@ def ejecutar_comando(comando):
 
     if comando.startswith("/nuevo "):
 
-    nombre = comando[7:].strip()
+        nombre = comando[7:].strip()
 
-    if not nombre:
-        print("\nIA:\nDebes escribir un nombre para el proyecto.")
+        if not nombre:
+            print("\nIA:\nDebes escribir un nombre para el proyecto.")
+            return True
+
+        if crear_proyectos(nombre):
+            print(f"\nIA:\nProyecto '{nombre}' creado correctamente.")
+        else:
+            print(f"\nIA:\nEl proyecto '{nombre}' ya existe.")
+
         return True
 
-    if crear_proyecto(nombre):
-        print(f"\nIA:\nProyecto '{nombre}' creado correctamente.")
-    else:
-        print(f"\nIA:\nEl proyecto '{nombre}' ya existe.")
-
-    return True
-
-    return False
+        return False
 
 

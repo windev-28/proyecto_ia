@@ -15,7 +15,7 @@ def guardar_proyectos(datos):
         json.dump(datos, archivo, indent=4)
 
 
-def crear_proyecto(nombre):
+def crear_proyectos(nombre):
     proyectos = cargar_proyectos()
 
 

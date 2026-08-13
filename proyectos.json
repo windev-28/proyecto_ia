@@ -3,5 +3,15 @@
         "estado": "activo",
         "tareas": [],
         "ultima_sesion": ""
+    },
+    "inventario": {
+        "estado": "activo",
+        "tareas": [],
+        "ultima_sesion": ""
+    },
+    "proyecto": {
+        "estado": "activo",
+        "tareas": [],
+        "ultima_sesion": ""
     }
 }
