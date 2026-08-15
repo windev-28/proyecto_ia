@@ -7,7 +7,7 @@
     "inventario": {
         "estado": "activo",
         "tareas": [],
-        "ultima_sesion": ""
+        "ultima_sesion": "activo"
     },
     "proyecto": {
         "estado": "activo",

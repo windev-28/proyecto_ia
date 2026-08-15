@@ -1,3 +1,5 @@
+
+
 import json
 
 
@@ -18,10 +20,8 @@ def guardar_proyectos(datos):
 def crear_proyectos(nombre):
     proyectos = cargar_proyectos()
 
-
     if nombre in proyectos:
         return False
-
 
     proyectos[nombre] = {
         "estado": "activo",
@@ -31,7 +31,21 @@ def crear_proyectos(nombre):
 
     guardar_proyectos(proyectos)
     return True
-    
+
+
+def abrir_proyecto(nombre):
+    proyectos = cargar_proyectos()
+
+    if nombre not in proyectos:
+        return False
+
+    proyectos[nombre]["ultima_sesion"] = "activo"
+
+    guardar_proyectos(proyectos)
+    return True
+
+
 def listar_proyectos():
     proyectos = cargar_proyectos()
     return list(proyectos.keys())
+
