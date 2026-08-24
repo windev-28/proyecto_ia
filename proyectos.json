@@ -13,5 +13,12 @@
         "estado": "activo",
         "tareas": [],
         "ultima_sesion": ""
+    },
+    "prueba": {
+        "estado": "activo",
+        "tareas": [
+            "inventario"
+        ],
+        "ultima_sesion": "activo"
     }
 }
