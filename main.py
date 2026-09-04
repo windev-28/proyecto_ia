@@ -3,6 +3,7 @@ from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
 from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
 from usuario import obtener_dato
 from comandos import ejecutar_comando
+from proyecto_activo import obtener_proyecto_activo
 
 historial = cargar_memoria()
 
@@ -11,22 +12,30 @@ print(f"         {NOMBRE} V{VERSION}")
 print("==================================")
 print(f"Memoria cargada: {len(historial)} mensajes")
 
-historial.append({
-    "role": "system",
-    "content": """
-Eres ArchWin.
-Eres un asistente personal desarrollado por ArchWin.
-Responde siempre en español.
-Eres experto:
+proyecto_activo = obtener_proyecto_activo()
 
-- Arch Linux
-- Python
-- Inteligencia Artificial
-- Git
-- Desarrollo de software
+if proyecto_activo:
+    contexto_proyecto = f"\nActualmente el usuario está trabajando en el proyecto: {proyecto_activo}."
+else:
+    contexto_proyecto = "\nActualmente el usuario no tiene ningún proyecto activo."
 
-Tu objetivo es ayudar al usuario a aprender, programar y construir proyrctos.
-"""
+historial.append({ 
+    "role": "system", 
+    "content": f""" 
+Eres ArchWin. 
+Eres un asistente personal desarrollado por ArchWin. 
+Responde siempre en español. 
+Eres experto: 
+
+- Arch Linux 
+- Python 
+- Inteligencia Artificial 
+- Git 
+- Desarrollo de software 
+
+Tu objetivo es ayudar al usuario a aprender, programar y construir proyectos.
+{contexto_proyecto}
+""" 
 })
 
 while True:
@@ -37,10 +46,28 @@ while True:
         continue
 
     if pregunta.lower() == "/ayuda":
-        print("\nComandos disponibles:")
-        print("/ayuda")
-        print("/memoria")
-        print("salir")
+        print("\n📖 Comandos disponibles:")
+        print("")
+        print("  /ayuda                 Mostrar esta ayuda")
+        print("  /memoria               Ver mensajes guardados")
+        print("  /limpiar               Reiniciar memoria")
+        print("  /modelo                Ver modelo actual")
+        print("  /version               Ver versión de ArchWin")
+        print("  /editor                Ver editor favorito")
+        print("")
+        print("📂 PROYECTOS")
+        print("  /proyectos             Listar proyectos")
+        print("  /nuevo nombre          Crear un proyecto")
+        print("  /abrir nombre          Abrir un proyecto")
+        print("  /activo                Ver proyecto activo")
+        print("")
+        print("📋 TAREAS")
+        print("  /tarea descripción     Agregar una tarea")
+        print("  /tareas                Ver tareas del proyecto activo")
+        print("  /completar número      Completar una tarea")
+        print("")
+        print("  salir                  Cerrar ArchWin")
+
         continue
 
     if pregunta.lower() == "/limpiar":

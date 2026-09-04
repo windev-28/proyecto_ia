@@ -31,6 +31,9 @@ def guardar_proyecto_activo(nombre):
 
     with open("proyecto_activo.json", "w") as archivo:
         json.dump(datos, archivo, indent=4)
+def obtener_proyecto_activo():
+    datos = cargar_proyecto_activo()
+    return datos.get("activo", "")
 
 
 def crear_proyectos(nombre):
@@ -55,9 +58,7 @@ def abrir_proyecto(nombre):
     if nombre not in proyectos:
         return False
 
-    proyectos[nombre]["ultima_sesion"] = "activo"
-
-    guardar_proyectos(proyectos)
+   
     return True
 
 

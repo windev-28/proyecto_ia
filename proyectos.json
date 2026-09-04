@@ -6,7 +6,9 @@
     },
     "inventario": {
         "estado": "activo",
-        "tareas": [],
+        "tareas": [
+            "probar sistema de tareas"
+        ],
         "ultima_sesion": "activo"
     },
     "proyecto": {

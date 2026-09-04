@@ -2,14 +2,11 @@ import json
 
 
 def cargar_memoria():
-
-    archivo = open("memoria.json", "r")
-
-    historial = json.load(archivo)
-
-    archivo.close()
-
-    return historial
+    try:
+        with open("memoria.json", "r") as archivo:
+            return json.load(archivo)
+    except FileNotFoundError:
+        return []
 
 
 def guardar_memoria(historial):

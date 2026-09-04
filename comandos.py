@@ -1,7 +1,28 @@
 from usuario import obtener_dato
+
 from config import MODELO, NOMBRE, VERSION
-from proyectos import listar_proyectos, crear_proyectos, abrir_proyecto, agregar_tarea, listar_tareas, completar_tarea
-from proyecto_activo import guardar_proyecto_activo, obtener_proyecto_activo
+
+
+from proyectos import (
+    listar_proyectos,
+    crear_proyectos,
+    abrir_proyecto,
+    agregar_tarea,
+    listar_tareas,
+    completar_tarea
+    
+    
+)
+
+
+from proyecto_activo import (
+    guardar_proyecto_activo,
+    obtener_proyecto_activo
+
+)
+
+
+
 
 def ejecutar_comando(comando):
 
@@ -49,6 +70,7 @@ def ejecutar_comando(comando):
             return True
 
         agregar_tarea(proyecto, texto_tarea)
+
         print(f"\nIA:\n✅ Tarea agregada a '{proyecto}'.")
         return True
 
@@ -136,13 +158,18 @@ def ejecutar_comando(comando):
             print("\nIA:\nDebes indicar qué proyecto quieres abrir.")
             return True
 
-        if abrir_proyecto(nombre):
-            guardar_proyecto_activo(nombre)  
+        
+
+        if abrir_proyecto(nombre):  
             print(f"\nIA:\n📂 Proyecto activo: {nombre}")
         else:
             print(f"\nIA:\nEl proyecto '{nombre}' no existe.")
 
         return True
+
+    return False
+
+
 
         
 
