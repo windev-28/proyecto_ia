@@ -1,7 +1,6 @@
 from ollama import chat
 from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
 from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
-from usuario import obtener_dato
 from comandos import ejecutar_comando
 from proyecto_activo import obtener_proyecto_activo
 
@@ -15,27 +14,31 @@ print(f"Memoria cargada: {len(historial)} mensajes")
 proyecto_activo = obtener_proyecto_activo()
 
 if proyecto_activo:
-    contexto_proyecto = f"\nActualmente el usuario está trabajando en el proyecto: {proyecto_activo}."
+    contexto_proyecto = (
+        f"\nActualmente el usuario está trabajando "
+        f"en el proyecto: {proyecto_activo}."
+    )
 else:
     contexto_proyecto = "\nActualmente el usuario no tiene ningún proyecto activo."
 
-historial.append({ 
-    "role": "system", 
-    "content": f""" 
-Eres ArchWin. 
-Eres un asistente personal desarrollado por ArchWin. 
-Responde siempre en español. 
-Eres experto: 
+historial.append({
+    "role": "system",
+    "content": f"""
+Eres ArchWin.
+Eres un asistente personal desarrollado por ArchWin.
+Responde siempre en español.
 
-- Arch Linux 
-- Python 
-- Inteligencia Artificial 
-- Git 
-- Desarrollo de software 
+Eres experto en:
+
+* Arch Linux
+* Python
+* Inteligencia Artificial
+* Git
+* Desarrollo de software
 
 Tu objetivo es ayudar al usuario a aprender, programar y construir proyectos.
 {contexto_proyecto}
-""" 
+"""
 })
 
 while True:
@@ -67,7 +70,6 @@ while True:
         print("  /completar número      Completar una tarea")
         print("")
         print("  salir                  Cerrar ArchWin")
-
         continue
 
     if pregunta.lower() == "/limpiar":
@@ -79,32 +81,45 @@ while True:
 Eres ArchWin.
 Eres un asistente personal desarrollado por ArchWin.
 Responde siempre en español.
+
 Eres experto en:
 
-- Arch Linux
-- Python
-- Inteligencia Artificial
-- Git
-- Desarrollo de software
-
+* Arch Linux
+* Python
+* Inteligencia Artificial
+* Git
+* Desarrollo de software
 """
         })
 
         print("\nMemoria reiniciada.")
         continue
 
-
     if pregunta.lower() == "salir":
         guardar_memoria(historial)
         break
 
-    historial.append({
-        "role": "user",
-        "content": pregunta
-    })
-
     if ejecutar_comando(pregunta.lower()):
         continue
+
+    proyecto_activo = obtener_proyecto_activo()
+
+    if proyecto_activo:
+        contexto = f"""
+Contexto actual:
+El usuario está trabajando actualmente en el proyecto: {proyecto_activo}.
+Ten en cuenta este proyecto al responder.
+"""
+    else:
+        contexto = """
+Contexto actual:
+El usuario no tiene ningún proyecto activo.
+"""
+
+    historial.append({
+        "role": "user",
+        "content": contexto + "\n\nMensaje del usuario: " + pregunta
+    })
 
     print("Enviando a llama3...")
 
@@ -121,4 +136,11 @@ Eres experto en:
     })
 
     print("\nIA:")
-    print(texto)       
+    print(texto)
+
+
+
+ 
+
+
+
