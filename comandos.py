@@ -1,7 +1,5 @@
 from usuario import obtener_dato
-
 from config import MODELO, NOMBRE, VERSION
-
 
 from proyectos import (
     listar_proyectos,
@@ -10,18 +8,13 @@ from proyectos import (
     agregar_tarea,
     listar_tareas,
     completar_tarea
-    
-    
 )
-
 
 from proyecto_activo import (
     guardar_proyecto_activo,
-    obtener_proyecto_activo
-
+    obtener_proyecto_activo,
+    limpiar_proyecto_activo
 )
-
-
 
 
 def ejecutar_comando(comando):
@@ -32,7 +25,7 @@ def ejecutar_comando(comando):
         if editor:
             print(f"\nIA:\nTu editor favorito es: {editor}")
         else:
-            print("\nIA:\nTodavía no conozco tu editor favorito.")
+            print("\nIA:\nNo tienes un editor favorito configurado.")
 
         return True
 
@@ -41,129 +34,124 @@ def ejecutar_comando(comando):
         return True
 
     if comando == "/version":
-        print(f"\nIA:\n{NOMBRE} version {VERSION}")
+        print(f"\nIA:\n{NOMBRE} V{VERSION}")
         return True
 
-    if comando == "/activo": 
-        activo = obtener_proyecto_activo() 
+    if comando == "/activo":
+        activo = obtener_proyecto_activo()
 
-        if activo: 
-            print(f"\nIA:\n📂 Proyecto activo actualmente: {activo}") 
-        else: 
-            print("\nIA:\nNo hay ningún proyecto activo.") 
-
-        return True 
-
-
-    if comando.startswith("/tarea "):
-
-        proyecto = obtener_proyecto_activo()
-
-        if not proyecto:
-            print("\nIA:\nNo tienes ningún proyecto activo. Usa /abrir primero.")
-            return True
-
-        texto_tarea = comando[7:].strip()
-
-        if not texto_tarea:
-            print("\nIA:\nDebes escribir el texto de la tarea.")
-            return True
-
-        agregar_tarea(proyecto, texto_tarea)
-
-        print(f"\nIA:\n✅ Tarea agregada a '{proyecto}'.")
-        return True
-
-
-    if comando == "/tareas":
-
-        proyecto = obtener_proyecto_activo()
-
-        if not proyecto:
-            print("\nIA:\nNo tienes ningún proyecto activo. Usa /abrir primero.")
-            return True
-
-        tareas = listar_tareas(proyecto)
-
-        if not tareas:
-            print(f"\nIA:\nEl proyecto '{proyecto}' no tiene tareas todavía.")
-            return True
-
-        print(f"\n📋 Tareas de '{proyecto}':")
-        for i, tarea in enumerate(tareas, start=1):
-            print(f"{i}. {tarea}")
-
-        return True
-
-
-    if comando.startswith("/completar "):
-
-        proyecto = obtener_proyecto_activo()
-
-        if not proyecto:
-            print("\nIA:\nNo tienes ningún proyecto activo. Usa /abrir primero.")
-            return True
-
-        numero = comando[11:].strip()
-
-        if not numero.isdigit():
-            print("\nIA:\nDebes indicar el número de la tarea a completar.")
-            return True
-
-        indice = int(numero) - 1
-
-        if completar_tarea(proyecto, indice):
-            print(f"\nIA:\n✅ Tarea completada en '{proyecto}'.")
+        if activo:
+            print(f"\nIA:\n📂 Proyecto activo: {activo}")
         else:
-            print("\nIA:\nNo encontré esa tarea.")
+            print("\nIA:\nNo hay ningún proyecto activo.")
 
+        return True
+
+    if comando == "/cerrar":
+        activo = obtener_proyecto_activo()
+
+        if not activo:
+            print("\nIA:\nNo hay ningún proyecto activo.")
+            return True
+
+        limpiar_proyecto_activo()
+
+        print(f"\nIA:\n📂 Proyecto '{activo}' cerrado.")
         return True
 
     if comando == "/proyectos":
-
         proyectos = listar_proyectos()
 
+        print("\nIA:")
+
         if not proyectos:
-            print("\nIA:\nNo hay proyectos registrados.")
-            return True
-
-        print("\n📂 Proyectos:")
-
-        for i, proyecto in enumerate(proyectos, start=1):
-            print(f"{i}. {proyecto}")
+            print("No hay proyectos creados.")
+        else:
+            for proyecto in proyectos:
+                print(f"  📁 {proyecto}")
 
         return True
 
     if comando.startswith("/nuevo "):
-
         nombre = comando[7:].strip()
 
         if not nombre:
-            print("\nIA:\nDebes escribir un nombre para el proyecto.")
+            print("\nIA:\nDebes indicar un nombre para el proyecto.")
             return True
 
         if crear_proyectos(nombre):
-            print(f"\nIA:\nProyecto '{nombre}' creado correctamente.")
+            print(f"\nIA:\n📁 Proyecto '{nombre}' creado.")
         else:
             print(f"\nIA:\nEl proyecto '{nombre}' ya existe.")
 
         return True
 
-
     if comando.startswith("/abrir "):
-
         nombre = comando[7:].strip()
 
         if not nombre:
-            print("\nIA:\nDebes indicar qué proyecto quieres abrir.")
+            print("\nIA:\nDebes indicar el nombre del proyecto.")
             return True
 
-        
-
-        if abrir_proyecto(nombre):  
-            print(f"\nIA:\n📂 Proyecto activo: {nombre}")
+        if abrir_proyecto(nombre):
+            guardar_proyecto_activo(nombre)
+            print(f"\nIA:\n📂 Proyecto '{nombre}' abierto.")
         else:
             print(f"\nIA:\nEl proyecto '{nombre}' no existe.")
+
+        return True
+
+    if comando.startswith("/tarea "):
+        tarea = comando[7:].strip()
+        activo = obtener_proyecto_activo()
+
+        if not activo:
+            print("\nIA:\nNo hay ningún proyecto activo.")
+            return True
+
+        if agregar_tarea(activo, tarea):
+            print(f"\nIA:\n✅ Tarea agregada al proyecto '{activo}'.")
+        else:
+            print("\nIA:\nNo se pudo agregar la tarea.")
+
+        return True
+
+    if comando == "/tareas":
+        activo = obtener_proyecto_activo()
+
+        if not activo:
+            print("\nIA:\nNo hay ningún proyecto activo.")
+            return True
+
+        tareas = listar_tareas(activo)
+
+        print(f"\nIA:\n📋 Tareas de '{activo}':")
+
+        if not tareas:
+            print("No hay tareas todavía.")
+        else:
+            for i, tarea in enumerate(tareas, 1):
+                print(f"  {i}. {tarea}")
+
+        return True
+
+    if comando.startswith("/completar "):
+        activo = obtener_proyecto_activo()
+
+        if not activo:
+            print("\nIA:\nNo hay ningún proyecto activo.")
+            return True
+
+        try:
+            numero = int(comando[11:]) - 1
+        except ValueError:
+            print("\nIA:\nDebes indicar un número de tarea.")
+            return True
+
+        if completar_tarea(activo, numero):
+            print("\nIA:\n✅ Tarea completada.")
+        else:
+            print("\nIA:\nNo existe esa tarea.")
 
         return True
 
