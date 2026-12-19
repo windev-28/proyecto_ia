@@ -1,3 +1,4 @@
+import httpx
 from ollama import chat, ResponseError
 from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
 from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
@@ -93,27 +94,35 @@ while True:
         "content": pregunta
     })
 
-    print(f"Enviando a {MODELO}...")
-
     mensajes = [crear_prompt_sistema(proyecto_activo)] + historial[-MAX_HISTORIAL:]
 
+    print("\nIA:")
+    texto = ""
+
     try:
-        respuesta = chat(
+        flujo = chat(
             model=MODELO,
-            messages=mensajes
+            messages=mensajes,
+            stream=True
         )
-    except ConnectionError:
-        print("\nIA:\nNo puedo conectarme con Ollama. ¿Está corriendo?")
+
+        for trozo in flujo:
+            parte = trozo["message"]["content"]
+            print(parte, end="", flush=True)
+            texto += parte
+
+    except (ConnectionError, httpx.RequestError):
+        print("No puedo conectarme con Ollama. ¿Está corriendo?")
         print("Prueba: sudo systemctl start ollama")
         historial.pop()
         continue
     except ResponseError as error:
-        print(f"\nIA:\nOllama devolvió un error: {error}")
+        print(f"Ollama devolvió un error: {error}")
         print(f"¿Descargaste el modelo? Prueba: ollama pull {MODELO}")
         historial.pop()
         continue
 
-    texto = respuesta["message"]["content"]
+    print()
 
     historial.append({
         "role": "assistant",
@@ -121,6 +130,3 @@ while True:
     })
 
     guardar_memoria(historial)
-
-    print("\nIA:")
-    print(texto)
