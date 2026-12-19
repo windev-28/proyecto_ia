@@ -109,5 +109,7 @@ while True:
         "content": texto
     })
 
+    guardar_memoria(historial)
+
     print("\nIA:")
     print(texto)
