@@ -1,54 +1,24 @@
-import httpx
-from ollama import chat, ResponseError
-from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
-from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
+
+from config import NOMBRE, VERSION, MODELO
 from comandos import ejecutar_comando
-from proyecto_activo import obtener_proyecto_activo
-
-
-def crear_prompt_sistema(proyecto):
-    if proyecto:
-        contexto_proyecto = (
-            f"Actualmente el usuario está trabajando "
-            f"en el proyecto: {proyecto}."
-        )
-    else:
-        contexto_proyecto = "Actualmente el usuario no tiene ningún proyecto activo."
-
-    return {
-        "role": "system",
-        "content": f"""
-Eres {NOMBRE}.
-Eres un asistente personal.
-Responde siempre en español.
-
-Eres experto en:
-
-* Arch Linux
-* Python
-* Inteligencia Artificial
-* Git
-* Desarrollo de software
-
-Tu objetivo es ayudar al usuario a aprender, programar y construir proyectos.
-
-{contexto_proyecto}
-"""
-    }
-
-
-historial = cargar_memoria()
+from cerebro import (
+    responder,
+    cantidad_mensajes,
+    reiniciar_memoria,
+)
+from memoria import guardar_memoria
+import cerebro
 
 print("==================================")
 print(f"         {NOMBRE} V{VERSION}")
 print("==================================")
-print(f"Memoria cargada: {len(historial)} mensajes")
+print(f"Memoria cargada: {cantidad_mensajes()} mensajes")
 
 while True:
     pregunta = input("\nTú: ")
 
     if pregunta.lower() == "/memoria":
-        print(f"\nTengo {len(historial)} mensajes guardados.")
+        print(f"\nTengo {cantidad_mensajes()} mensajes guardados.")
         continue
 
     if pregunta.lower() == "/ayuda":
@@ -77,57 +47,20 @@ while True:
         continue
 
     if pregunta.lower() == "/limpiar":
-        historial = limpiar_memoria()
+        reiniciar_memoria()
         print("\nMemoria reiniciada.")
         continue
 
     if pregunta.lower() == "salir":
-        guardar_memoria(historial)
+        guardar_memoria(cerebro.historial)
         break
 
     if ejecutar_comando(pregunta):
         continue
 
-    proyecto_activo = obtener_proyecto_activo()
-
-    historial.append({
-        "role": "user",
-        "content": pregunta
-    })
-
-    mensajes = [crear_prompt_sistema(proyecto_activo)] + historial[-MAX_HISTORIAL:]
-
     print("\nIA:")
-    texto = ""
-
-    try:
-        flujo = chat(
-            model=MODELO,
-            messages=mensajes,
-            stream=True
-        )
-
-        for trozo in flujo:
-            parte = trozo["message"]["content"]
-            print(parte, end="", flush=True)
-            texto += parte
-
-    except (ConnectionError, httpx.RequestError):
-        print("No puedo conectarme con Ollama. ¿Está corriendo?")
-        print("Prueba: sudo systemctl start ollama")
-        historial.pop()
-        continue
-    except ResponseError as error:
-        print(f"Ollama devolvió un error: {error}")
-        print(f"¿Descargaste el modelo? Prueba: ollama pull {MODELO}")
-        historial.pop()
-        continue
-
+    for parte in responder(pregunta):
+        print(parte, end="", flush=True)
     print()
 
-    historial.append({
-        "role": "assistant",
-        "content": texto
-    })
-
-    guardar_memoria(historial)
+     
