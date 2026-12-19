@@ -4,32 +4,21 @@ import json
 def cargar_memoria():
     try:
         with open("memoria.json", "r") as archivo:
-            return json.load(archivo)
+            historial = json.load(archivo)
     except FileNotFoundError:
         return []
 
+    # Ignoramos los mensajes "system" viejos que ya estén guardados
+    return [m for m in historial if m["role"] != "system"]
+
 
 def guardar_memoria(historial):
+    # Guardamos solo la conversación, sin los mensajes "system"
+    conversacion = [m for m in historial if m["role"] != "system"]
 
-    archivo = open("memoria.json", "w")
-
-    json.dump(historial, archivo)
-
-    archivo.close()
+    with open("memoria.json", "w") as archivo:
+        json.dump(conversacion, archivo, ensure_ascii=False, indent=2)
 
 
 def limpiar_memoria():
-
-    historial = []
-
-    historial.append({
-        "role": "system",
-        "content": """
-Eres ArchAI.
-Tu misión es ayudar a Felipe.
-Responde siempre en español.
-Eres experto en Linux Arch, programación Python e inteligencia artificial.
-"""
-    })
-
-    return historial
+    return []

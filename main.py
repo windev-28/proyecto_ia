@@ -5,7 +5,6 @@ from comandos import ejecutar_comando
 from proyecto_activo import obtener_proyecto_activo
 
 
-
 def crear_prompt_sistema(proyecto):
     if proyecto:
         contexto_proyecto = (
@@ -39,15 +38,10 @@ Tu objetivo es ayudar al usuario a aprender, programar y construir proyectos.
 
 historial = cargar_memoria()
 
-historial = cargar_memoria()
-
 print("==================================")
 print(f"         {NOMBRE} V{VERSION}")
 print("==================================")
 print(f"Memoria cargada: {len(historial)} mensajes")
-
-proyecto_activo = obtener_proyecto_activo()
-historial.append(crear_prompt_sistema(proyecto_activo))
 
 while True:
     pregunta = input("\nTú: ")
@@ -82,24 +76,6 @@ while True:
 
     if pregunta.lower() == "/limpiar":
         historial = limpiar_memoria()
-
-        historial.append({
-            "role": "system",
-            "content": """
-Eres ArchWin.
-Eres un asistente personal desarrollado por ArchWin.
-Responde siempre en español.
-
-Eres experto en:
-
-* Arch Linux
-* Python
-* Inteligencia Artificial
-* Git
-* Desarrollo de software
-"""
-        })
-
         print("\nMemoria reiniciada.")
         continue
 
@@ -112,28 +88,18 @@ Eres experto en:
 
     proyecto_activo = obtener_proyecto_activo()
 
-    if proyecto_activo:
-        contexto = f"""
-Contexto actual:
-El usuario está trabajando actualmente en el proyecto: {proyecto_activo}.
-Ten en cuenta este proyecto al responder.
-"""
-    else:
-        contexto = """
-Contexto actual:
-El usuario no tiene ningún proyecto activo.
-"""
-
     historial.append({
         "role": "user",
-        "content": contexto + "\n\nMensaje del usuario: " + pregunta
+        "content": pregunta
     })
 
-    print("Enviando a llama3...")
+    print(f"Enviando a {MODELO}...")
+
+    mensajes = [crear_prompt_sistema(proyecto_activo)] + historial[-MAX_HISTORIAL:]
 
     respuesta = chat(
         model=MODELO,
-        messages=historial[-MAX_HISTORIAL:]
+        messages=mensajes
     )
 
     texto = respuesta["message"]["content"]
@@ -145,10 +111,3 @@ El usuario no tiene ningún proyecto activo.
 
     print("\nIA:")
     print(texto)
-
-
-
- 
-
-
-
