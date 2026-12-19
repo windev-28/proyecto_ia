@@ -66,6 +66,7 @@ while True:
         print("  /nuevo nombre          Crear un proyecto")
         print("  /abrir nombre          Abrir un proyecto")
         print("  /activo                Ver proyecto activo")
+        print("  /cerrar                Cerrar el proyecto activo")
         print("")
         print("📋 TAREAS")
         print("  /tarea descripción     Agregar una tarea")
@@ -84,7 +85,7 @@ while True:
         guardar_memoria(historial)
         break
 
-    if ejecutar_comando(pregunta.lower()):
+    if ejecutar_comando(pregunta):
         continue
 
     proyecto_activo = obtener_proyecto_activo()

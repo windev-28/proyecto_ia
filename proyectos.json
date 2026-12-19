@@ -22,5 +22,10 @@
             "inventario"
         ],
         "ultima_sesion": "activo"
+    },
+    "Mi Proyecto Prueba": {
+        "estado": "activo",
+        "tareas": [],
+        "ultima_sesion": ""
     }
 }

@@ -19,6 +19,9 @@ from proyecto_activo import (
 
 def ejecutar_comando(comando):
 
+    original = comando.strip()
+    comando = original.lower()
+
     if comando == "/editor":
         editor = obtener_dato("editor")
 
@@ -73,7 +76,7 @@ def ejecutar_comando(comando):
         return True
 
     if comando.startswith("/nuevo "):
-        nombre = comando[7:].strip()
+        nombre = original[7:].strip()
 
         if not nombre:
             print("\nIA:\nDebes indicar un nombre para el proyecto.")
@@ -87,7 +90,7 @@ def ejecutar_comando(comando):
         return True
 
     if comando.startswith("/abrir "):
-        nombre = comando[7:].strip()
+        nombre = original[7:].strip()
 
         if not nombre:
             print("\nIA:\nDebes indicar el nombre del proyecto.")
@@ -102,7 +105,7 @@ def ejecutar_comando(comando):
         return True
 
     if comando.startswith("/tarea "):
-        tarea = comando[7:].strip()
+        tarea = original[7:].strip()
         activo = obtener_proyecto_activo()
 
         if not activo:
