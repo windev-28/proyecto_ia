@@ -1,4 +1,4 @@
-from ollama import chat
+from ollama import chat, ResponseError
 from memoria import cargar_memoria, guardar_memoria, limpiar_memoria
 from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
 from comandos import ejecutar_comando
@@ -97,10 +97,21 @@ while True:
 
     mensajes = [crear_prompt_sistema(proyecto_activo)] + historial[-MAX_HISTORIAL:]
 
-    respuesta = chat(
-        model=MODELO,
-        messages=mensajes
-    )
+    try:
+        respuesta = chat(
+            model=MODELO,
+            messages=mensajes
+        )
+    except ConnectionError:
+        print("\nIA:\nNo puedo conectarme con Ollama. ¿Está corriendo?")
+        print("Prueba: sudo systemctl start ollama")
+        historial.pop()
+        continue
+    except ResponseError as error:
+        print(f"\nIA:\nOllama devolvió un error: {error}")
+        print(f"¿Descargaste el modelo? Prueba: ollama pull {MODELO}")
+        historial.pop()
+        continue
 
     texto = respuesta["message"]["content"]
 
