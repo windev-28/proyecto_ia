@@ -4,28 +4,22 @@ from config import NOMBRE, VERSION, MODELO, MAX_HISTORIAL
 from comandos import ejecutar_comando
 from proyecto_activo import obtener_proyecto_activo
 
-historial = cargar_memoria()
 
-print("==================================")
-print(f"         {NOMBRE} V{VERSION}")
-print("==================================")
-print(f"Memoria cargada: {len(historial)} mensajes")
 
-proyecto_activo = obtener_proyecto_activo()
+def crear_prompt_sistema(proyecto):
+    if proyecto:
+        contexto_proyecto = (
+            f"Actualmente el usuario está trabajando "
+            f"en el proyecto: {proyecto}."
+        )
+    else:
+        contexto_proyecto = "Actualmente el usuario no tiene ningún proyecto activo."
 
-if proyecto_activo:
-    contexto_proyecto = (
-        f"\nActualmente el usuario está trabajando "
-        f"en el proyecto: {proyecto_activo}."
-    )
-else:
-    contexto_proyecto = "\nActualmente el usuario no tiene ningún proyecto activo."
-
-historial.append({
-    "role": "system",
-    "content": f"""
-Eres ArchWin.
-Eres un asistente personal desarrollado por ArchWin.
+    return {
+        "role": "system",
+        "content": f"""
+Eres {NOMBRE}.
+Eres un asistente personal.
 Responde siempre en español.
 
 Eres experto en:
@@ -37,9 +31,23 @@ Eres experto en:
 * Desarrollo de software
 
 Tu objetivo es ayudar al usuario a aprender, programar y construir proyectos.
+
 {contexto_proyecto}
 """
-})
+    }
+
+
+historial = cargar_memoria()
+
+historial = cargar_memoria()
+
+print("==================================")
+print(f"         {NOMBRE} V{VERSION}")
+print("==================================")
+print(f"Memoria cargada: {len(historial)} mensajes")
+
+proyecto_activo = obtener_proyecto_activo()
+historial.append(crear_prompt_sistema(proyecto_activo))
 
 while True:
     pregunta = input("\nTú: ")
