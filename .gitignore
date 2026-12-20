@@ -7,3 +7,4 @@ venv/
 main.py.bak
 proyecto_activo.json
 backups/
+*.bak

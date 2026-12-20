@@ -3,6 +3,6 @@ VERSION = "0.1.0"
 LEMA = "Aprender construyendo."
 
 
-MODELO = "llama3"
+MODELO = "qwen3:14b"
 IDIOMA = "es"
 MAX_HISTORIAL = 20

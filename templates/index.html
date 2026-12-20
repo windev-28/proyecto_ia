@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ nombre }}</title>
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#111418">
+<link rel="icon" type="image/png" href="/static/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -26,7 +30,7 @@
 </style>
 </head>
 <body>
-<header>{{ nombre }}</header>
+<header><img src="/static/logo.svg" alt="" style="height:26px;vertical-align:middle;margin-right:8px">{{ nombre }}</header>
 <div id="chat"></div>
 <div id="barra">
   <input id="texto" placeholder="Escribe un mensaje..." autocomplete="off">
