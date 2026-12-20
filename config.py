@@ -3,6 +3,13 @@ VERSION = "0.1.0"
 LEMA = "Aprender construyendo."
 
 
-MODELO = "qwen3:14b"
+MODELO = "llama3"
+
+try:
+    from config_local import MODELO
+except ImportError:
+    pass
+
 IDIOMA = "es"
 MAX_HISTORIAL = 20
+

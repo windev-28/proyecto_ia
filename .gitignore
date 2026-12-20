@@ -8,3 +8,4 @@ main.py.bak
 proyecto_activo.json
 backups/
 *.bak
+config_local.py
